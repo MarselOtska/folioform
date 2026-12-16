@@ -1,10 +1,39 @@
 # Folioform
 
-Ask questions about your lecture notes and syllabus, then continue the conversation with the same course materials. Add one to three notes files and one syllabus, up to 10 MB each. The app supports PDFs with selectable text, Word documents, PowerPoint slides, plain text, Markdown, CSV and HTML.
+**Ask your notes what to study next.**
 
-Folioform pairs a redesigned React workspace with a .NET 10 rebuild of [abhinavpingle06/Notes-RAG-Model](https://github.com/abhinavpingle06/Notes-RAG-Model). The interface uses locally hosted Newsreader and DM Sans fonts and original SVG artwork.
+Upload your syllabus and up to three sets of notes. Ask which exam topics your lectures covered, then follow up with “Give me a practice question on the part I missed.”
 
-[Run locally](#7-run-it) · [Supported formats](#4-supported-formats) · [Verification](#8-verification)
+[**v0.1.0 release**](https://github.com/MarselOtska/folioform/releases/tag/v0.1.0) · [Run locally](#7-run-it) · [Supported formats](#4-supported-formats) · [Verification](#8-verification) · [Launch copy](docs/releases/v0.1.0.md#launch-post)
+
+![Folioform desktop workspace with notes and syllabus uploads and a question field](docs/screenshots/workspace.png)
+
+## From course files to conversation
+
+Mix PDFs, Word documents, slides, text, Markdown, CSV and HTML in the same session. Each file can be up to 10 MB. Use selectable text for PDFs.
+
+[![Desktop conversation with a sample biology question](docs/screenshots/chat-1440.png)](docs/screenshots/chat-1440.png)
+
+<p align="center">
+  <img src="docs/screenshots/mobile.png" width="38%" alt="Mobile upload workspace" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/chat-390.png" width="38%" alt="Mobile follow-up conversation" />
+</p>
+
+The screenshots show the production frontend. Chat examples use a simulated response.
+
+## Tech stack
+
+| Layer | Technology | Role |
+|---|---|---|
+| Interface | React 18, TypeScript, Vite | Uploads, Markdown answers and follow-up questions |
+| API and worker | C#, ASP.NET Core 10, .NET Worker Service | Validate uploads and process documents in the background |
+| Files and sessions | Amazon S3, Redis | Store documents, queue jobs and track conversations |
+| Retrieval | Hugging Face TEI, Qdrant, Jina | Embed text, find related passages and rerank matches |
+| Answers | Groq | Generate responses from retrieved course material |
+| Deployment | Docker Compose, nginx | Run services and route browser requests |
+
+Folioform reworks [abhinavpingle06/Notes-RAG-Model](https://github.com/abhinavpingle06/Notes-RAG-Model) with a .NET backend and a redesigned React workspace.
 
 ## 1. What the original does (reverse engineered)
 

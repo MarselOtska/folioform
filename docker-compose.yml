@@ -1,0 +1,65 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: src/NotesRag.Api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      Redis__ConnectionString: redis:6379
+      Qdrant__Url: http://qdrant:6334
+      Embedding__BaseUrl: http://embeddings:80
+    ports:
+      - "8000:8080"
+    depends_on:
+      - redis
+      - qdrant
+      - embeddings
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/NotesRag.Worker/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      Redis__ConnectionString: redis:6379
+      Qdrant__Url: http://qdrant:6334
+      Embedding__BaseUrl: http://embeddings:80
+      Worker__Concurrency: "1"
+    depends_on:
+      - redis
+      - qdrant
+      - embeddings
+
+  redis:
+    image: redis:8.10.3-alpine
+    ports:
+      - "6379:6379"
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  embeddings:
+    # Hugging Face text-embeddings-inference, CPU build. Pin the tag and model you standardise on.
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-latest
+    command: ["--model-id", "${EMBEDDING_MODEL_ID:-sentence-transformers/all-MiniLM-L6-v2}"]
+    ports:
+      - "8081:80"
+
+volumes:
+  qdrant_storage:

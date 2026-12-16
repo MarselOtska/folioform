@@ -1,0 +1,11 @@
+bin/
+obj/
+.env
+web/node_modules/
+web/dist/
+
+.DS_Store
+.env.*
+!.env.example
+*.pem
+*.key

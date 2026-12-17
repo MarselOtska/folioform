@@ -4,7 +4,7 @@
 
 Upload your syllabus and up to three sets of notes. Ask which exam topics your lectures covered, then follow up with “Give me a practice question on the part I missed.”
 
-[**v0.1.0 release**](https://github.com/MarselOtska/folioform/releases/tag/v0.1.0) · [Run locally](#7-run-it) · [Supported formats](#4-supported-formats) · [Verification](#8-verification) · [Launch copy](docs/releases/v0.1.0.md#launch-post)
+[**v0.2.0 release**](../../releases/tag/v0.2.0) · [Run locally](#7-run-it) · [Supported formats](#4-supported-formats) · [Verification](#8-verification) · [Launch copy](docs/releases/v0.1.0.md#launch-post)
 
 ![Folioform desktop workspace with notes and syllabus uploads and a question field](docs/screenshots/workspace.png)
 
@@ -20,7 +20,13 @@ Mix PDFs, Word documents, slides, text, Markdown, CSV and HTML in the same sessi
   <img src="docs/screenshots/chat-390.png" width="38%" alt="Mobile follow-up conversation" />
 </p>
 
-The screenshots show the production frontend. Chat examples use a simulated response.
+The screenshots show the current frontend build. Chat examples use a simulated response.
+
+## Workspace design
+
+The desktop view pairs a cobalt book cover with a writing area. On phones the cover moves above the form. Choose **Exam prep**, **Summarize** or **Quiz me** to start with an editable question. A failed upload keeps your selections and question available for another attempt.
+
+Newsreader and DM Sans load locally. The astronomy book is an original Blender render with a typeset spread and a lunar image from the Clementine mission ([NASA/JPL, PIA00302](https://images.nasa.gov/details/PIA00302)). A compressed WebP keeps the 3D rendering work out of the browser. The interface respects reduced-motion preferences. After running `npm ci` in `web/`, open the [design reference](taste/folioform/index.html) locally to explore typography, colors, controls and the early book prototype.
 
 ## Tech stack
 

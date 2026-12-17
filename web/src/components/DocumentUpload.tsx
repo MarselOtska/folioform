@@ -162,7 +162,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
               <>
                 <CheckCircle2 size={12} />
                 <span>
-                  {notesFiles.length}/{MAX_NOTES_FILES} Added
+                  {notesFiles.length}/{MAX_NOTES_FILES} added
                 </span>
               </>
             ) : (
@@ -210,13 +210,9 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
             </div>
             <div className="dropzone-text">
               <span className="dropzone-primary-text">
-                {isDraggingNotes
-                  ? 'Drop notes files here'
-                  : 'Browse or drop notes here'}
+                {isDraggingNotes ? 'Drop notes files here' : 'Choose notes'}
               </span>
-              <span className="dropzone-secondary-text">
-                Up to 10 MB per file
-              </span>
+              <span className="dropzone-secondary-text">or drag and drop</span>
             </div>
           </div>
         </div>
@@ -320,9 +316,9 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
               <span className="dropzone-primary-text">
                 {isDraggingSyllabus
                   ? 'Drop syllabus file here'
-                  : 'Browse or drop syllabus here'}
+                  : 'Choose syllabus'}
               </span>
-              <span className="dropzone-secondary-text">Up to 10 MB</span>
+              <span className="dropzone-secondary-text">or drag and drop</span>
             </div>
           </div>
         </div>
@@ -361,9 +357,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
           </div>
         )}
       </section>
-      {!disabled && (
-        <p className="formats">Supported formats: {FORMAT_LABEL}</p>
-      )}
+      {!disabled && <p className="formats">{FORMAT_LABEL} · 10 MB per file</p>}
     </div>
   )
 }

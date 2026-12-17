@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Taste · Folioform</title>
+<style>
+:root{--canvas:#e5e6eb;--canvas-ink:#55596c;--taste-ground:#fbfaf6;--taste-ink:#151e37;--taste-ink-soft:#58647a;--taste-line:#dce1ea;--taste-accent:#233ec4;--taste-orange:#ff6539;--taste-sans:DM,sans-serif;--taste-serif:Newsreader,serif;--taste-ease:cubic-bezier(.2,.8,.2,1)}
+@font-face{font-family:DM;font-weight:200 800;font-style:normal;src:url(../../web/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2)}
+@font-face{font-family:Newsreader;font-weight:200 800;font-style:normal;src:url(../../web/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2)}
+@font-face{font-family:Newsreader;font-weight:200 800;font-style:italic;src:url(../../web/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2)}
+</style><script src="canvas.js"></script></head><body>
+<!--
+TASTE · Folioform
+Source: Folioform workspace and live UI code · 2026-12-17
+Feels: A cobalt book jacket beside a clean writing surface
+Rules:
+- Use #233ec4 for the illustrated 44% of the spread and #fbfaf6 for the writing area.
+- Newsreader display 400 at 126/108 with -0.05em tracking, italic 370 on the second line.
+- Use DM Sans 16/24 for reading and 13/19.5 for file guidance.
+- Lift file icons 4px over 350ms and turn the page over 1150ms.
+Swaps: none. Install web dependencies to view local fonts.
+Avoid: heavy outlines and automatic looping in the workspace.
+-->
+<template id="palette" data-name="Palette · paper and ink" data-w="620"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ div{height:110px;background:linear-gradient(to right,var(--taste-ground) 44%,var(--taste-accent) 44% 88%,var(--taste-ink) 88% 94%,var(--taste-ink-soft) 94% 97%,var(--taste-line) 97% 99%,var(--taste-orange) 99%)}</style><div></div><p>#FBFAF6 paper · #233EC4 cover · #151E37 titles</p><small>#58647A hints · #DCE1EA rules · #FF6539 bookmark</small></template>
+<template id="fonts" data-name="Fonts · Newsreader and DM Sans" data-w="660"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ section,article{font-size:76px;line-height:1.2}section{font-family:var(--serif)}em{font-weight:370}div{font-size:22px;margin-bottom:12px}article{margin-top:24px}</style><section>Aa <em>Aa</em><div>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div></section><small>Newsreader · 400 display · 370 italic · 480 titles</small><article>Aa<div>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div></article><small>DM Sans · 400 body · 500 prompts · 600 actions</small></template>
+<template id="scale" data-name="Type scale · study workspace" data-w="720"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ div{font:400 126px/108px var(--serif);letter-spacing:-.05em;margin:28px 0}h2{font:480 56px/62px var(--serif);letter-spacing:-.055em;margin:20px 0 0}</style><div>Inquiry</div><small>Display · 400 · 126/108 · −0.05em</small><h2>Reading list</h2><small>Title · 480 · 56/62 · −0.055em</small><p>Bring a question to class.</p><small>Body · 400 · 16/24 · normal</small><small>Caption · 400 · 13/19.5 · normal</small></template>
+<template id="book" data-name="Signature · the orbital spread" data-w="660"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ :host{background:var(--taste-accent);padding:60px 30px 90px}.book-stage {
+  width: 100%;
+  aspect-ratio: 1.88;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  container-type: inline-size;
+}
+.volume {
+  width: 66%;
+  aspect-ratio: 1.56;
+  position: relative;
+  transform: rotateX(34deg) rotateZ(-13deg);
+  transform-style: preserve-3d;
+  font: 500 2cqw/1 var(--serif);
+  color: #152c9f;
+}
+.binding,
+.leaf,
+.turn,
+.ribbon {
+  position: absolute;
+}
+.binding {
+  inset: 0 -2% -6%;
+  background: #102275;
+  border: 2px solid #0d1d6e;
+  border-radius: 3% 3% 5% 5%;
+  box-shadow:
+    -1cqw 3cqw 3cqw #07146066,
+    -2cqw 5cqw 6cqw #03105357;
+  transform: translateZ(-7px);
+}
+.leaf,
+.turn {
+  height: 100%;
+  width: 50%;
+  top: 0;
+  background-color: #fffbed;
+  background-image: linear-gradient(
+    100deg,
+    #dfd8c6,
+    #fffbed 14%,
+    #fffdf4 48%,
+    #ede7d7 84%,
+    #b4ac9a
+  );
+  border-radius: 5% 50% 2% 5% / 3% 8% 3% 4%;
+  box-shadow:
+    0 0.4cqw #cbc5b6,
+    0 0.6cqw #faf6ea,
+    0 0.8cqw #c8c0ab,
+    0 1.1cqw #eee9dc,
+    0 1.4cqw #bab39e;
+  transform-origin: right;
+  transform: skewY(5deg);
+  padding: 5%;
+}
+.right-page,
+.turn {
+  right: 0;
+  transform-origin: left;
+  transform: skewY(-5deg);
+  background-image: linear-gradient(
+    82deg,
+    #968f80,
+    #eee9da 10%,
+    #fffdf4 33%,
+    #f7f3e7 84%,
+    #e0dbcb
+  );
+  border-radius: 50% 5% 5% 2% / 8% 3% 4% 3%;
+}
+.imprint {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  padding-bottom: 5%;
+  font-size: 1.65cqw;
+}
+.book-title {
+  font-size: 4.7cqw;
+  letter-spacing: -0.05em;
+  margin: 15% 0 10%;
+  line-height: 0.96;
+}
+.print-lines {
+  height: 22%;
+  background: repeating-linear-gradient(
+    #233b9390 0 0.11cqw,
+    transparent 0.11cqw 1.1cqw
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 70% 84%, 70% 100%, 0 100%);
+}
+.folio {
+  position: absolute;
+  bottom: 6%;
+  font-size: 1.35cqw;
+}
+.right-page .folio {
+  right: 10%;
+}
+.right-page svg {
+  width: 100%;
+  height: 100%;
+}
+.ribbon {
+  background: linear-gradient(#c43419, #ff6036 50%);
+  width: 5%;
+  height: 34%;
+  top: 78%;
+  left: 55%;
+  transform: translateZ(2px) skewX(-5deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+}
+.turn {
+  visibility: hidden;
+  box-shadow: none;
+}
+.turn .print-lines {
+  height: 88%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .turn {
+    animation: leaf-turn 1.15s cubic-bezier(0.4, 0.02, 0.16, 1) both;
+  }
+  @keyframes leaf-turn {
+    0% {
+      visibility: visible;
+      opacity: 1;
+      transform: rotateY(-1deg) skewY(-5deg);
+    }
+    48% {
+      opacity: 1;
+      transform: rotateY(-82deg) skewY(-9deg);
+    }
+    99% {
+      visibility: visible;
+      opacity: 0;
+      transform: rotateY(-179deg) skewY(5deg);
+    }
+    100% {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cover-copy,
+  .materials-title,
+  .file-chip,
+  .assistant-box,
+  .guide,
+  .documents-drawer,
+  .processing-indicator-card {
+    animation: unfold 0.48s var(--ease) both;
+  }
+  .file-chip,
+  .guide {
+    animation-duration: 0.24s;
+  }
+  .volume {
+    transition: transform 0.85s var(--ease);
+  }
+  .book-stage:hover .volume {
+    transform: rotateX(23deg) rotateZ(-9deg) translateY(-2%);
+  }
+  button:enabled:active {
+    transform: scale(0.98);
+  }
+}
+</style><div class="book-stage" aria-hidden="true"><div class="volume"><div class="binding"></div><div class="leaf left-page"><div class="imprint">Folioform <i>✳</i></div><div class="book-title">The art<br>of asking</div><div class="print-lines"></div><div class="folio">01</div></div><div class="leaf right-page"><svg viewBox="0 0 200 215" fill="none" stroke="currentColor"><circle cx="100" cy="105" r="87" stroke-dasharray="1 4"></circle><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(0 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(12.86 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(25.72 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(38.58 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(51.44 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(64.3 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(77.16 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(90.02 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(102.88 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(115.74 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(128.6 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(141.45999999999998 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(154.32 100 105)"></ellipse><ellipse cx="100" cy="105" rx="76" ry="29" stroke-width=".85" transform="rotate(167.18 100 105)"></ellipse><circle cx="100" cy="105" r="21" fill="#ff6539" stroke="none"></circle><path d="M100 0V215M0 105H200" stroke-width=".6"></path><circle cx="100" cy="18" r="4" fill="currentColor"></circle></svg><div class="folio">02</div></div><div class="ribbon"></div><div class="turn"><div class="print-lines"></div></div></div></div></template>
+<template id="cta" data-name="Button · study action" data-w="420"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ button:disabled{background:#5366ae;cursor:default}button{margin:4px;padding:14px 18px}</style><button>Ask a question &nbsp; →</button><button disabled>Processing…</button></template>
+<template id="prompt" data-name="Prompts · starter questions" data-w="440"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ button{font-size:13px;border-radius:24px;border:1px solid #ced2dd;padding:7px 14px;background:transparent;color:var(--taste-ink)}button:hover,button[aria-pressed=true]{background:#edf0ff;color:var(--taste-accent)}</style><button>Exam prep</button> <button aria-pressed="true">Quiz me</button></template>
+<template id="bookmark" data-name="Application · saved passage" data-w="480"><style>
+ :host{display:block;background:var(--taste-ground);color:var(--taste-ink);padding:30px;font:16px/1.5 var(--taste-sans);--serif:var(--taste-serif)}
+ *{box-sizing:border-box} small{display:block;color:var(--taste-ink-soft);font:13px/1.5 var(--taste-sans)}
+ button{background:var(--taste-accent);color:white;padding:16px 24px;border:0;border-radius:12px;font:600 16px var(--taste-sans);cursor:pointer}
+ button:hover{background:#173798}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid var(--taste-orange);outline-offset:3px}
+ blockquote{font:400 34px/1.1 var(--serif);margin:18px 0;border-left:5px solid var(--taste-orange);padding-left:20px}</style><small>Biology · Chapter 3</small><blockquote>Where does a plant store the energy it captures?</blockquote></template>
+</body></html>

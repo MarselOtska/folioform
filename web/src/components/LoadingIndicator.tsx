@@ -44,7 +44,7 @@ export const LoadingIndicator: React.FC<LoadingIndicatorProps> = ({
   const info = getStageInfo()
 
   return (
-    <div className="processing-indicator-card">
+    <div className="processing-indicator-card" role="status">
       <div className="processing-header">
         <div className="processing-icon-box">
           <Loader2 className="processing-spinner animate-spin" size={22} />

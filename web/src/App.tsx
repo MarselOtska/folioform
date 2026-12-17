@@ -1,3 +1,4 @@
+import { Book } from './components/Book'
 import { type FormEvent, useEffect, useState, useRef } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import {
@@ -45,9 +46,20 @@ function App() {
   // Auto-scroll to latest message or indicator
   useEffect(() => {
     if (messages.length > 0 || loading) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+      messagesEndRef.current?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      })
     }
   }, [messages, loading, stage])
+
+  useEffect(() => {
+    if (error && !chat)
+      document
+        .querySelector('[role="alert"]')
+        ?.scrollIntoView({ block: 'nearest' })
+  }, [error, chat])
 
   // Reset session handler
   const handleResetSession = () => {
@@ -76,13 +88,7 @@ function App() {
       } catch (pollErr) {
         // If server connection failed on the final attempts, throw error
         if (attempt >= maxAttempts - 1) {
-          setError(
-            getErrorMessage(
-              pollErr,
-              'Document processing polling failed. Backend is not responding.',
-            ),
-          )
-          return
+          throw pollErr
         }
         continue
       }
@@ -92,26 +98,14 @@ function App() {
       if (pollData.status === 'success') {
         setStage('answering')
 
-        let chatsRes
-        try {
-          chatsRes = await express_api.post(`/api/chat`, {
-            session_id: sessionId,
-            question: currentQ,
-          })
-        } catch (chatErr) {
-          setError(
-            getErrorMessage(
-              chatErr,
-              'Documents processed, but AI service failed to respond or generate an answer.',
-            ),
-          )
-          return
-        }
-
+        const chatsRes = await express_api.post('/api/chat', {
+          session_id: sessionId,
+          question: currentQ,
+        })
         const chatData = chatsRes.data
 
         if (chatData.error || !chatData.answer) {
-          throw setError(
+          throw new Error(
             chatData.error ||
               'AI service did not return an answer. Please try asking again.',
           )
@@ -138,7 +132,9 @@ function App() {
         )
       }
     }
-    // setError('Document processing timed out after 5 minutes. The backend worker may be unavailable or busy.');
+    throw new Error(
+      'Document processing timed out. Your files are still selected. Please try again.',
+    )
   }
 
   // Initial Document Upload + First Question Submit
@@ -173,89 +169,20 @@ function App() {
       syllabusFiles.forEach((file) => formData.append('syllabus_pdf', file))
       formData.append('session_id', uid)
 
-      let response
-      try {
-        response = await express_api.post(`/express/upload`, formData)
-      } catch (uploadErr) {
-        const errMsg = getErrorMessage(
-          uploadErr,
-          'Could not reach the server for document upload. Please verify the backend is running.',
-        )
-        setError(errMsg)
-        const errorMsg: ChatMessage = {
-          id: uuidv4(),
-          question: currentQ,
-          answer: `⚠️ **Upload Failed**: ${errMsg}`,
-          createdAt: new Date().toISOString(),
-          isError: true,
-        }
-        setMessages((prev) => [...prev, errorMsg])
-        setChat(true)
-        setQuestion('')
-        setLoading(false)
-        setStage('idle')
-        return
-      }
-
-      const data = response.data
-
-      if (data.error) {
-        const errMsg = data.error || 'Failed to upload documents to server.'
-        setError(errMsg)
-        const errorMsg: ChatMessage = {
-          id: uuidv4(),
-          question: currentQ,
-          answer: `⚠️ **Upload Error**: ${errMsg}`,
-          createdAt: new Date().toISOString(),
-          isError: true,
-        }
-        setMessages((prev) => [...prev, errorMsg])
-        setChat(true)
-        setQuestion('')
-        setLoading(false)
-        setStage('idle')
-        return
-      }
-
-      // Upload successful -> Transition to background processing & vectorizing
+      const { data } = await express_api.post('/express/upload', formData)
+      if (data.error) throw new Error(data.error)
       setStage('processing')
-
-      // Calling polling
-      try {
-        await pollForResult(uid, currentQ)
-      } catch (error) {
-        const errMsg = getErrorMessage(error, 'Document processing failed.')
-        setError(errMsg)
-        const errorMsg: ChatMessage = {
-          id: uuidv4(),
-          question: currentQ,
-          answer: `⚠️ **Processing Error**: ${errMsg}`,
-          createdAt: new Date().toISOString(),
-          isError: true,
-        }
-        setMessages((prev) => [...prev, errorMsg])
-        setChat(true)
-        setQuestion('')
-      } finally {
-        setLoading(false)
-        setStage('idle')
-      }
-    } catch (outerErr) {
-      const errMsg = getErrorMessage(
-        outerErr,
-        'Could not reach the server. Please verify backend services are running.',
+      await pollForResult(uid, currentQ)
+    } catch (error) {
+      setError(
+        getErrorMessage(
+          error,
+          'Could not process your files. Please try again.',
+        ),
       )
-      setError(errMsg)
-      const errorMsg: ChatMessage = {
-        id: uuidv4(),
-        question: currentQ,
-        answer: `⚠️ **System Error**: ${errMsg}`,
-        createdAt: new Date().toISOString(),
-        isError: true,
-      }
-      setMessages((prev) => [...prev, errorMsg])
-      setChat(true)
-      setQuestion('')
+      // A retry must not reuse a session with partially processed documents.
+      setUid(uuidv4())
+    } finally {
       setLoading(false)
       setStage('idle')
     }
@@ -330,7 +257,7 @@ function App() {
     syllabusFiles.length === 1
 
   return (
-    <div className="page-shell">
+    <div className={chat ? 'page-shell conversation' : 'page-shell desk'}>
       {/* Top Application Header */}
       <Header
         onReset={handleResetSession}
@@ -360,14 +287,18 @@ function App() {
         {/* Initial Hero Section (shown only before chat begins) */}
         {!chat && (
           <section className="hero-panel">
-            <div>
-              <h1>Ask your notes.</h1>
+            <div className="cover-copy">
+              <h1>
+                Ask your
+                <br />
+                <em>notes.</em>
+              </h1>
               <p>
-                Bring your notes and syllabus together. Ask a question and get
-                an answer based on your course materials.
+                Turn lecture notes and a syllabus into a conversation about your
+                course.
               </p>
             </div>
-            <img src="/study.svg" alt="" />
+            <Book />
           </section>
         )}
 
@@ -413,6 +344,12 @@ function App() {
         {/* Document Upload Area (collapsible when chat active, always visible before chat) */}
         {(!chat || !isDocsCollapsed) && (
           <div className={chat ? 'documents-drawer' : 'workspace'}>
+            {!chat && (
+              <div className="materials-title">
+                <h2>Course materials</h2>
+                <p>Add your notes and syllabus, then ask a question.</p>
+              </div>
+            )}
             <DocumentUpload
               notesFiles={notesFiles}
               syllabusFiles={syllabusFiles}
@@ -441,27 +378,57 @@ function App() {
                   disabled={loading}
                   className="initial-textarea"
                 />
-
-                <div className="query-footer">
-                  <span className="requirements-summary" aria-live="polite">
-                    {!notesFiles.length && !syllabusFiles.length
-                      ? 'Add notes and a syllabus to start'
-                      : !notesFiles.length
-                        ? 'Add your notes to continue'
-                        : !syllabusFiles.length
-                          ? 'Add your syllabus to continue'
-                          : 'Course materials ready'}
-                  </span>
-
+              </div>
+              <div className="prompts" aria-label="Starter questions">
+                {[
+                  [
+                    'Exam prep',
+                    'Which topics should I focus on for my next exam?',
+                  ],
+                  [
+                    'Summarize',
+                    'Summarize the main ideas in my notes by syllabus unit.',
+                  ],
+                  [
+                    'Quiz me',
+                    'Ask me one practice question at a time based on my notes.',
+                  ],
+                ].map(([label, prompt]) => (
                   <button
-                    type="submit"
-                    className="generate-button"
-                    disabled={loading || !isFormValid}
+                    type="button"
+                    key={label}
+                    disabled={loading}
+                    aria-pressed={question === prompt}
+                    onClick={() => {
+                      setQuestion(prompt)
+                      document.getElementById('initial-question')?.focus()
+                    }}
                   >
-                    <span>{loading ? 'Processing…' : 'Ask a question'}</span>
-                    <ArrowRight size={17} />
+                    {label}
                   </button>
-                </div>
+                ))}
+              </div>
+              <div className="query-footer">
+                <span className="requirements-summary" aria-live="polite">
+                  {!notesFiles.length && !syllabusFiles.length
+                    ? 'Both uploads are required'
+                    : !notesFiles.length
+                      ? 'Add your notes to continue'
+                      : !syllabusFiles.length
+                        ? 'Add your syllabus to continue'
+                        : question.trim()
+                          ? 'Course materials ready'
+                          : 'Type a question or choose a prompt'}
+                </span>
+
+                <button
+                  type="submit"
+                  className="generate-button"
+                  disabled={loading || !isFormValid}
+                >
+                  <span>{loading ? 'Processing…' : 'Ask a question'}</span>
+                  <ArrowRight size={17} />
+                </button>
               </div>
             </form>
           </section>

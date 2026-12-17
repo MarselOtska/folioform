@@ -9,3 +9,8 @@ web/dist/
 !.env.example
 *.pem
 *.key
+
+*.pfx
+*.p12
+*.log
+.aws/

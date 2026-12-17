@@ -1,0 +1,14 @@
+**
+!NotesRag.slnx
+!src/
+!src/**
+!tests/
+!tests/**
+**/bin
+**/obj
+**/.env*
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+**/*.log

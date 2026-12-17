@@ -2,9 +2,13 @@
 
 **Ask your notes what to study next.**
 
+Created by **[Marsel Otska](https://github.com/MarselOtska)** · [marselotska@gmail.com](mailto:marselotska@gmail.com) · [LinkedIn](https://www.linkedin.com/in/marselotska/)
+
+I built Folioform to explore how students can compare lecture notes with a syllabus. I rebuilt the backend in C# and .NET 10, designed the React workspace, and added multi-format document processing, background indexing and session-scoped retrieval. The project builds on [Notes-RAG-Model](https://github.com/abhinavpingle06/Notes-RAG-Model) by Abhinav Pingle.
+
 Upload your syllabus and up to three sets of notes. Ask which exam topics your lectures covered, then follow up with “Give me a practice question on the part I missed.”
 
-[**v0.2.0 release**](../../releases/tag/v0.2.0) · [Run locally](#7-run-it) · [Supported formats](#4-supported-formats) · [Verification](#8-verification) · [Launch copy](docs/releases/v0.1.0.md#launch-post)
+[**v0.2.1 release**](https://github.com/MarselOtska/folioform/releases/tag/v0.2.1) · [Run locally](#7-run-it) · [Supported formats](#4-supported-formats) · [Verification](#8-verification) · [Security](SECURITY.md) · [Reuse terms](LICENSE)
 
 ![Folioform desktop workspace with notes and syllabus uploads and a question field](docs/screenshots/workspace.png)
 
@@ -172,6 +176,10 @@ docker-compose.yml          web, api, worker, redis, qdrant, embeddings (TEI)
 
 ## 7. Run it
 
+**Local evaluation only.** Use synthetic files. The app has no account authentication. Files are stored in S3 and external providers may receive document excerpts. The stack binds to localhost by default. Read [Security and data handling](SECURITY.md) before starting.
+
+You need Docker Compose, a private S3 bucket, AWS credentials, and Groq and Jina API keys. Provider charges may apply. The screenshots use simulated answers. You can review the interface without connecting services by running `npm ci` and `npm run dev` in `web/`. Uploads and chat require the backend.
+
 ```bash
 cp .env.example .env        # fill in Llm__ApiKey, Reranker__ApiKey, Storage__Bucket, AWS credentials
 docker compose up --build
@@ -230,3 +238,8 @@ Smoke tests used a stdlib stub for the embeddings, Groq and Jina endpoints (chun
 - **PdfPig version.** NuGet has no stable release of `UglyToad.PdfPig`, so the project pins the latest prerelease.
 - **Malware scanning.** Still off, as in the original. The hook point is in the API upload loop.
 - **Frontend.** Kept as-is. Moving it to another stack was not part of the rebuild.
+
+
+## Authorship and reuse
+
+Folioform was created by **Marsel Otska**. For recruiting, collaboration or permission to reuse original work, email [marselotska@gmail.com](mailto:marselotska@gmail.com). Original contributions are reserved under the [project terms](LICENSE). Upstream materials retain their [third-party licenses](THIRD_PARTY_NOTICES.md).
